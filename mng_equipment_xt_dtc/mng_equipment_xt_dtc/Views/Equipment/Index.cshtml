@@ -1,0 +1,301 @@
+﻿@model IEnumerable<mng_equipment_xt_dtc.Models.Entities.MngEqEquipment>
+
+@{
+    ViewData["Title"] = "Thiết bị";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Thiết Bị</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional styles specific to this page */
+        .badge {
+            padding: 0.35em 0.65em;
+            font-size: 0.75em;
+            font-weight: 700;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+            border-radius: 0.25rem;
+        }
+
+        .btn-group .btn {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+        }
+
+        .table th, .table td {
+            vertical-align: middle;
+        }
+
+        .form-check-input {
+            margin: 0;
+        }
+
+        .pagination {
+            margin-bottom: 0;
+        }
+
+        .page-item.active .page-link {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .page-link {
+            color: var(--primary-color);
+        }
+
+        .form-select, .form-control {
+            border: 1px solid var(--border-color);
+            border-radius: 0.35rem;
+            padding: 0.375rem 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .equipment-image {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .qr-code {
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+        }
+
+        .status-badge {
+            padding: 0.4em 0.8em;
+            font-size: 0.75em;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Content -->
+    <div class="page-content">
+        <!-- Filter and Search -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Bộ Lọc & Tìm Kiếm</h5>
+                    <button class="btn btn-sm btn-primary" id="toggleFilter">
+                        <i class="fas fa-filter"></i> Lọc
+                    </button>
+                </div>
+            </div>
+            <div class="card-body" id="filterSection">
+                <form asp-action="SearchEquipment" method="post">
+                    <div class="row">
+
+                        <div class="col-md-6 col-lg-3 mb-3">
+                            <label for="searchInput" class="form-label">Tìm kiếm</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="searchInput" placeholder="Tên thiết bị, mã..." name="strName">
+                                <button class="btn btn-outline-secondary" type="button">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 mb-3">
+                            <label for="departmentFilter" class="form-label">Bộ phận</label>
+                            <select class="form-select" id="departmentFilter" name="strDept">
+                                <option value="">Tất cả</option>
+                                @foreach (var item in ViewBag.LstDept)
+                                {
+                                    <option value="@item.MaPb">@item.TenBoPhan</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-6 col-lg-3 mb-3">
+                            <label for="statusFilter" class="form-label">Trạng thái</label>
+                            <select class="form-select" id="statusFilter" name="strStatus">
+                                <option value="">Tất cả</option>
+                                <option value="active">Đang hoạt động</option>
+                                <option value="maintenance">Đang bảo trì</option>
+                                <option value="broken">Hỏng hóc</option>
+                                <option value="liquidated">Đã thanh lý</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 col-lg-3 mb-3">
+                            <label for="typeFilter" class="form-label">Loại thiết bị</label>
+                            <select class="form-select" id="typeFilter" name="strType">
+                                <option value="">Tất cả</option>
+                                @foreach (var item in ViewBag.LstType)
+                                {
+                                    <option value="@item.EqTypeId">@item.EqTypeName</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 col-lg-3 mb-3">
+                            <label for="purchaseDateFrom" class="form-label">Ngày mua từ</label>
+                            <input type="date" class="form-control" id="purchaseDateFrom" name="strPurchaseDate">
+                        </div>
+                        <div class="col-md-6 col-lg-3 mb-3">
+                            <label for="purchaseDateTo" class="form-label">Đến ngày</label>
+                            <input type="date" class="form-control" id="purchaseDateTo" name="strPurchaseDateTo">
+                        </div>
+                        <div class="col-md-6 col-lg-3 mb-3">
+                            <label for="warrantyFilter" class="form-label">Bảo hành</label>
+                            <select class="form-select" id="warrantyFilter">
+                                <option value="">Tất cả</option>
+                                <option value="valid">Còn bảo hành</option>
+                                <option value="expired">Hết bảo hành</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 col-lg-3 mb-3">
+                            <label for="userFilter" class="form-label">Người sử dụng</label>
+                            <select class="form-select" id="userFilter">
+                                <option value="">Tất cả</option>
+                                @foreach (var item in ViewBag.LstUser)
+                                {
+                                    <option value="@item.MaNv">@item.HoVaTen</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <button class="btn btn-secondary me-2">
+                            <i class="fas fa-redo"></i> Đặt lại
+                        </button>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-filter"></i> Áp dụng
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Equipment Table -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Danh Sách Thiết Bị</h5>
+                
+                <div>
+                    <button class="btn btn-success me-2">
+                        <i class="fas fa-file-export me-1"></i> Xuất Excel
+                    </button>
+                    <a class="btn btn-success me-2" asp-action="Create"><i class="fas fa-plus me-1"></i> Thêm mới</a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <input class="form-check-input" type="checkbox" id="selectAll">
+                                </th>
+                                <th>Mã TB</th>
+                                <th>Tên thiết bị</th>
+                                <th>Loại thiết bị</th>
+                                <th>Bộ phận</th>
+                                <th>Người sử dụng</th>
+                                <th>Ngày mua</th>
+                                <th>Bảo hành đến</th>
+                                <th>Trạng thái</th>
+                                <th>Giá trị</th>
+                                <th>QR Code</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <input class="form-check-input" type="checkbox">
+                                    </td>
+                                    <td>@item.EquipId</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            @* <img src="https://via.placeholder.com/40" alt="Equipment" class="equipment-image me-2"> *@
+                                            <div>@item.EquipName</div>
+                                        </div>
+                                    </td>
+                                    <td>@item.EquipTypeNavigation.EqTypeName</td>
+                                    <td>@item.EquipIdDeptNavigation.TenBoPhan</td>
+                                    <td>@item.EquipIdUserNavigation.HoVaTen</td>
+                                    <td>
+                                        @(item.EquipPurchaseDate?.ToString("dd/MM/yyyy"))
+                                    </td>
+                                    <td>
+                                        @(item.EquipWarrantyEndDate?.ToString("dd/MM/yyyy"))
+                                    </td>
+                                    <td><span class="badge bg-success status-badge">@item.EquipStatus</span></td>
+                                    <td>@(item.EquipOriginalCost?.ToString("N0")) ₫</td>
+                                    <td>
+                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=40x40&data=https://localhost:7187/RepairRequest/Create" alt="QR Code" class="qr-code" title="Xem QR Code">
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-sm btn-info" title="Xem chi tiết">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-warning" title="Chỉnh sửa">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-danger" title="Xóa">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }                            
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <nav aria-label="Page navigation">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Trước</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Sau</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Xử lý toggle filter section
+        document.getElementById('toggleFilter').addEventListener('click', function() {
+            const filterSection = document.getElementById('filterSection');
+            filterSection.style.display = filterSection.style.display === 'none' ? 'block' : 'none';
+        });
+
+        // Xử lý select all checkbox
+        document.getElementById('selectAll').addEventListener('change', function() {
+            const checkboxes = document.querySelectorAll('tbody .form-check-input');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+        });
+
+        // Xử lý hiển thị QR code lớn khi click
+        document.querySelectorAll('.qr-code').forEach(qr => {
+            qr.addEventListener('click', function() {
+                const equipmentId = this.getAttribute('data-id') || this.alt.replace('QR Code ', '');
+                alert('Mở QR Code cho thiết bị: ' + equipmentId);
+                // Trong thực tế, có thể mở modal hiển thị QR code lớn hơn
+            });
+        });
+    </script>
+</body>
+</html>

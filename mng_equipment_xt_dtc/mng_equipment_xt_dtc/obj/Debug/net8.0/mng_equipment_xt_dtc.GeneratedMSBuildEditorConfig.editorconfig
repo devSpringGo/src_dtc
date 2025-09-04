@@ -1,0 +1,165 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = mng_equipment_xt_dtc
+build_property.RootNamespace = mng_equipment_xt_dtc
+build_property.ProjectDir = D:\DATA\XT_MNG_EQUIPMENT\Data\src\mng_equipment_xt_dtc\mng_equipment_xt_dtc\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = D:\DATA\XT_MNG_EQUIPMENT\Data\src\mng_equipment_xt_dtc\mng_equipment_xt_dtc
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/Account/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/Account/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/Account/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/Account/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/Account/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/Equipment/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXF1aXBtZW50XENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/Equipment/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXF1aXBtZW50XERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/Equipment/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXF1aXBtZW50XERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/Equipment/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXF1aXBtZW50XEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/Equipment/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXF1aXBtZW50XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/NhanVien/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhblZpZW5cQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/NhanVien/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhblZpZW5cRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/NhanVien/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhblZpZW5cRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/NhanVien/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhblZpZW5cRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/NhanVien/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhblZpZW5cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/RepairHistory/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwYWlySGlzdG9yeVxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/RepairHistory/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwYWlySGlzdG9yeVxEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/RepairHistory/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwYWlySGlzdG9yeVxEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/RepairHistory/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwYWlySGlzdG9yeVxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/RepairHistory/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwYWlySGlzdG9yeVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/RepairRequest/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwYWlyUmVxdWVzdFxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/RepairRequest/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwYWlyUmVxdWVzdFxEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/RepairRequest/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwYWlyUmVxdWVzdFxEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/RepairRequest/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwYWlyUmVxdWVzdFxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/RepairRequest/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwYWlyUmVxdWVzdFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/Shared/_AdminLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9BZG1pbkxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/DATA/XT_MNG_EQUIPMENT/Data/src/mng_equipment_xt_dtc/mng_equipment_xt_dtc/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-hu9skd84s2

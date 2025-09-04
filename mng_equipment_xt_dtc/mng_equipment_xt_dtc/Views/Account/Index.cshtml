@@ -1,0 +1,245 @@
+﻿@* @using mng_equipment_xt_dtc.Models.Entities
+@model IEnumerable<QuyenSd> *@
+@model List<mng_equipment_xt_dtc.Models.ViewModels.Dashboard.UserViewModel>
+
+
+@{
+    ViewData["Title"] = "Account";
+    Layout = "_AdminLayout";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Tài Khoản</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional styles specific to this page */
+        .badge {
+            padding: 0.35em 0.65em;
+            font-size: 0.75em;
+            font-weight: 700;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+            border-radius: 0.25rem;
+        }
+
+        .btn-group .btn {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+        }
+
+        .table th, .table td {
+            vertical-align: middle;
+        }
+
+        .form-check-input {
+            margin: 0;
+        }
+
+        .pagination {
+            margin-bottom: 0;
+        }
+
+        .page-item.active .page-link {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .page-link {
+            color: var(--primary-color);
+        }
+
+        .form-select, .form-control {
+            border: 1px solid var(--border-color);
+            border-radius: 0.35rem;
+            padding: 0.375rem 0.75rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Content -->
+    <div class="page-content">
+        <!-- Filter and Search -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Bộ Lọc & Tìm Kiếm</h5>
+                    <button class="btn btn-sm btn-primary" id="toggleFilter">
+                        <i class="fas fa-filter"></i> Lọc
+                    </button>
+                </div>
+            </div>
+            <div class="card-body" id="filterSection">
+                <form asp-controller="Account" asp-action="SearchAccount" method="get">
+                    <div class="row">
+                        <div class="col-md-6 col-lg-3 mb-3">
+                            <label for="searchInput" class="form-label">Tìm kiếm</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="searchInput" placeholder="Tên, email..." name="strName" />
+                                <button class="btn btn-outline-secondary" type="submit">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3 mb-3">
+                            <label for="roleFilter" class="form-label">Vai trò</label>
+                            <select class="form-select" id="roleFilter" name="strRole">
+                                <option value="">Tất cả</option>
+                                <option value="Admin">Quản trị viên</option>
+                                <option value="Manage">Quản lý</option>
+                                <option value="Staff">Nhân viên</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3 mb-3">
+                            <label for="statusFilter" class="form-label">Trạng thái</label>
+                            <select class="form-select" id="statusFilter" name="strStatus">
+                                <option value="">Tất cả</option>
+                                <option value="Làm việc">Đang làm việc</option>
+                                <option value="Nghỉ việc">Nghỉ việc</option>
+                                @* <option value="pending">Chờ xác nhận</option> *@
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <button type="reset" class="btn btn-secondary me-2">
+                            <i class="fas fa-redo"></i> Đặt lại
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-filter"></i> Áp dụng
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+            
+        </div>
+        <!-- Accounts Table -->
+
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Danh Sách Tài Khoản</h5>
+                @* <form asp-controller="NhanVien" asp-action="Edit">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus me-1"></i> Thiết lập quyền
+                    </button>
+                </form> *@
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <input class="form-check-input" type="checkbox" id="selectAll">
+                                </th>
+                                <th>ID</th>
+                                <th>Họ tên</th>
+                                <th>Email</th>
+                                <th>Vai trò</th>
+                                <th>Trạng thái</th>
+                                @* <th>Ngày đăng ký</th> *@
+                                <th style="text-align:center;">Cấp quyền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!--Load-->
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <input class="form-check-input" type="checkbox">
+                                    </td>
+                                    <td>@item.IdUser</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            @* <img src="https://ui-avatars.com/api/?name=Nguyen+Van+A&background=4e73df&color=fff" alt="User" class="rounded-circle me-2" width="32" height="32"> *@
+                                            <div>@item.NameUser</div>
+                                        </div>
+                                    </td>
+                                    <td>@item.EmailUser</td>
+                                    <td>
+                                        <span class="badge @(@item.RoleUser == "Admin" ? "bg-danger" : "badge bg-primary")">
+                                            @item.RoleUser
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="badge @(item.AccStatus == "Nghỉ việc" ? "bg-danger" : "bg-success")">
+                                            @item.AccStatus
+                                        </span>
+                                    </td>
+                                    @* <td>@DateTime.Now.ToString("dd/MM/yyyy")</td> *@
+                                    <td style="text-align:center;">
+                                        <div class="btn-group">
+                                           @*  <button class="btn btn-sm btn-info">
+                                                <i class="fas fa-eye"></i>
+                                            </button> *@
+                                           @*  <button class="btn btn-sm btn-warning">
+                                                <i class="fas fa-edit"></i>
+                                            </button> *@
+                                            <a class="btn btn-sm btn-warning" asp-controller="NhanVien" asp-action="Edit" asp-route-id="@item.IdUser"><i class="fas fa-edit"></i></a>
+                                            @* <button class="btn btn-sm btn-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </button> *@
+                                        </div>
+                                    </td>
+                                </tr>
+
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+
+            </div>
+        </div>
+        <!-- Pagination -->
+        @* <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Trước</a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#">Sau</a>
+                </li>
+            </ul>
+        </nav> *@
+    </div>
+
+    <script>
+        // Xử lý toggle filter section
+        document.getElementById('toggleFilter').addEventListener('click', function() {
+            const filterSection = document.getElementById('filterSection');
+            filterSection.style.display = filterSection.style.display === 'none' ? 'block' : 'none';
+        });
+
+        // Xử lý select all checkbox
+        document.getElementById('selectAll').addEventListener('change', function() {
+            const checkboxes = document.querySelectorAll('tbody .form-check-input');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+        });
+    </script>
+</body>
+</html>
+@* @section Scripts {
+    <script>
+        // Chart initialization would go here
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Charts would be initialized here with Chart.js');
+        });
+    </script>
+} *@

@@ -1,0 +1,342 @@
+﻿@model IEnumerable<mng_equipment_xt_dtc.Models.Entities.NhanVien>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HoVaTen)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TenKhongDau)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SoCmnd)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NgaySinh)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DienThoai)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DiaChi)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MaChucVu)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ChucVu)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TonDau)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NgayNghiCb)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NgayDauLamViec)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Gio)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.GhiChu)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Act)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.QuanHe)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HeSo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.GioiTinh)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NgayKetThuc)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NgayVaoCongTy)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NgayHetHd)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BiDanh)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Tmp)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.QuanLyGt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DongPhuc)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NgayNhanDp)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ThoiHanDp)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NgayNghiViec)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EditTf)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NotKpis)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NgayCapNhat)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MaCc)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MaPbDc)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NgayDc)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MaTinhLuong)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AddBkr)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.StDuyetMaNv)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.StDuyetMaPb)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.StNhomMaNv)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.StNhomMaPb)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MaBluong)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TenUserSd)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LockKpis)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SoTt5phutNv)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TapTinCv)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DuyetHs)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TrinhDo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ChoOhienTai)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NgayBoNhiem)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MaPbNavigation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UsrRoleNavigation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.HoVaTen)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TenKhongDau)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SoCmnd)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NgaySinh)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DienThoai)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DiaChi)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaChucVu)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ChucVu)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TonDau)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NgayNghiCb)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NgayDauLamViec)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Gio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.GhiChu)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Act)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.QuanHe)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.HeSo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.GioiTinh)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NgayKetThuc)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NgayVaoCongTy)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NgayHetHd)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BiDanh)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Tmp)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.QuanLyGt)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DongPhuc)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NgayNhanDp)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ThoiHanDp)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NgayNghiViec)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EditTf)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NotKpis)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NgayCapNhat)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaCc)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaPbDc)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NgayDc)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaTinhLuong)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AddBkr)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.StDuyetMaNv)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.StDuyetMaPb)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.StNhomMaNv)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.StNhomMaPb)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaBluong)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TenUserSd)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LockKpis)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SoTt5phutNv)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TapTinCv)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DuyetHs)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TrinhDo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ChoOhienTai)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NgayBoNhiem)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaPbNavigation.MaPb)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UsrRoleNavigation.RoleId)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.MaNv">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.MaNv">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.MaNv">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

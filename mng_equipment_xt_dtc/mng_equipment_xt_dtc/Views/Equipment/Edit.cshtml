@@ -1,0 +1,90 @@
+﻿@model mng_equipment_xt_dtc.Models.Entities.MngEqEquipment
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1>Edit</h1>
+
+<h4>MngEqEquipment</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="EquipId" />
+            <div class="form-group">
+                <label asp-for="EquipIdDept" class="control-label"></label>
+                <select asp-for="EquipIdDept" class="form-control" asp-items="ViewBag.EquipIdDept"></select>
+                <span asp-validation-for="EquipIdDept" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EquipSupplier" class="control-label"></label>
+                <select asp-for="EquipSupplier" class="form-control" asp-items="ViewBag.EquipSupplier"></select>
+                <span asp-validation-for="EquipSupplier" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EquipIdUser" class="control-label"></label>
+                <select asp-for="EquipIdUser" class="form-control" asp-items="ViewBag.EquipIdUser"></select>
+                <span asp-validation-for="EquipIdUser" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EquipName" class="control-label"></label>
+                <input asp-for="EquipName" class="form-control" />
+                <span asp-validation-for="EquipName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EquipType" class="control-label"></label>
+                <select asp-for="EquipType" class="form-control" asp-items="ViewBag.EquipType"></select>
+                <span asp-validation-for="EquipType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EquipPurchaseDate" class="control-label"></label>
+                <input asp-for="EquipPurchaseDate" class="form-control" />
+                <span asp-validation-for="EquipPurchaseDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EquipWarrantyEndDate" class="control-label"></label>
+                <input asp-for="EquipWarrantyEndDate" class="form-control" />
+                <span asp-validation-for="EquipWarrantyEndDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EquipStatus" class="control-label"></label>
+                <input asp-for="EquipStatus" class="form-control" />
+                <span asp-validation-for="EquipStatus" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EquipOriginalCost" class="control-label"></label>
+                <input asp-for="EquipOriginalCost" class="form-control" />
+                <span asp-validation-for="EquipOriginalCost" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EquipUsefulTime" class="control-label"></label>
+                <input asp-for="EquipUsefulTime" class="form-control" />
+                <span asp-validation-for="EquipUsefulTime" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EquipResidualVal" class="control-label"></label>
+                <input asp-for="EquipResidualVal" class="form-control" />
+                <span asp-validation-for="EquipResidualVal" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EquipQrCode" class="control-label"></label>
+                <input asp-for="EquipQrCode" class="form-control" />
+                <span asp-validation-for="EquipQrCode" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

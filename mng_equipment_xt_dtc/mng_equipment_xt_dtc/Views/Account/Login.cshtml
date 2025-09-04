@@ -1,0 +1,49 @@
+﻿@using mng_equipment_xt_dtc.Models.Entities
+@model QuyenSd
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width" />
+    <title>Login Page</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/login.css">
+</head>
+<body>
+    <div class="login-card">
+        <img class="logo-company" src="https://doticom.vn/picture/logo.png" />
+        <h3 class="text-center mb-4 fw-bold">ĐĂNG NHẬP</h3>
+        <form asp-action="Login">
+            <div class="mb-3">
+                <label for="username" class="form-label">Tài khoản</label>
+                <input type="text" class="form-control" id="username" name="username" placeholder="nhập tài khoản" value="@if(ViewBag.svUsername != null){@ViewBag.svUsername}">
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Mật khẩu</label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="nhập mật khẩu" value="@if(ViewBag.svPassword != null){@ViewBag.svPassword}">
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="rememberMe" name="remember" value="true" @if(ViewBag.Checked != null){@(ViewBag.Checked ? "Checked" : "")} />
+                    <label class="form-check-label" for="rememberMe">Lưu mật khẩu</label>
+                </div>
+                <a href="#" class="text-decoration-none">Quên mật khẩu?</a>
+            </div>
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">@TempData["Error"]</div>
+            }
+            <button type="submit" class="btn btn-login w-100">Đăng nhập</button>
+        </form>
+    </div>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

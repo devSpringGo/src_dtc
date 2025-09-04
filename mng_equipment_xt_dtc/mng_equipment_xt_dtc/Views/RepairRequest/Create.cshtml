@@ -1,0 +1,425 @@
+﻿@model mng_equipment_xt_dtc.Models.Entities.MngEqRepairRequest
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = null;
+    //Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T&#x1EA1;o y&#xEA;u c&#x1EA7;u s&#x1EED;a ch&#x1EEF;a</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Icon boostrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/admin.css?v=2zblYKiDn6aDQ3dxh6vsEgO8jun7wTXIV1HtlupBxew" />
+
+    <style>
+        .card {
+            border: none;
+            border-radius: 0.35rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            background-color: #fff;
+            border-bottom: 1px solid #e3e6f0;
+            padding: 1rem 1.25rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .form-control, .form-select, .form-textarea {
+            border: 1px solid #e3e6f0;
+            border-radius: 0.35rem;
+            padding: 0.375rem 0.75rem;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.35rem;
+            font-size: 0.9rem;
+        }
+
+        .section-title {
+            border-bottom: 1px solid #e3e6f0;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #4e73df;
+        }
+
+        .urgency-high {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .urgency-medium {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .urgency-low {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .image-preview {
+            max-width: 200px;
+            max-height: 200px;
+            margin-top: 10px;
+            border: 1px dashed #ccc;
+            padding: 5px;
+            display: none;
+        }
+
+        .file-upload {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .file-upload-btn {
+            border: 1px solid #ccc;
+            padding: 6px 12px;
+            cursor: pointer;
+            background-color: #f8f9fa;
+            border-radius: 0.35rem;
+        }
+
+        .file-upload input[type=file] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        /* Responsive bằng JavaScript */
+        .form-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .mobile-column {
+            display: block;
+            width: 100%;
+        }
+
+        /* Trên màn hình lớn, hiển thị 2 cột */
+        .desktop-two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .text-danger {
+            color: #e74a3b;
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+        }
+
+        .badge {
+            padding: 0.35em 0.65em;
+            font-size: 0.75em;
+            font-weight: 700;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    @{
+        var userId = Context.Session.GetString("ssUser");
+    }
+    <!-- Page Content -->
+    <div class="page-content">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">T&#x1EA1;o y&#xEA;u c&#x1EA7;u s&#x1EED;a ch&#x1EEF;a</h5>
+            </div>
+            <div class="card-body">
+                <form id="repairRequestForm" enctype="multipart/form-data" action="/RepairRequest/Create" method="post">
+
+
+                    <!-- Thông tin thiết bị -->
+                    <div class="form-section">
+                        <h6 class="section-title">
+                            <i class="fas fa-laptop me-2"></i> Thông tin thiết bị
+                        </h6>
+                        <div id="equipmentInfoSection" class="desktop-two-columns">
+                            <div class="form-group">
+                                <label class="form-label" for="ReqIdEquip">Thiết bị cần sửa *</label>
+                                <select class="form-control" required data-val="true" data-val-required="The ReqIdEquip field is required." id="ReqIdEquip" name="ReqIdEquip">
+                                    <option value="">-- Chọn thiết bị --</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                    <option value="10">10</option>
+                                </select>
+                                <span class="text-danger field-validation-valid" data-valmsg-for="ReqIdEquip" data-valmsg-replace="true"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="ReqIdUser">Người yêu cầu *</label>
+                                @* <select class="form-control" required data-val="true" data-val-required="The ReqIdUser field is required." id="ReqIdUser" name="ReqIdUser" readonly>
+                                    <option value="@userId">@userId</option>
+                                </select> *@
+                                <input type="type" class="form-control" required data-val="true" data-val-required="The ReqIdUser field is required." id="ReqIdUser" name="ReqIdUser" value="@userId" readonly />
+                                <span class="text-danger field-validation-valid" data-valmsg-for="ReqIdUser" data-valmsg-replace="true"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thông tin yêu cầu -->
+                    <div class="form-section">
+                        <h6 class="section-title">
+                            <i class="fas fa-tools me-2"></i> Thông tin yêu cầu
+                        </h6>
+                        <div id="requestInfoSection" class="desktop-two-columns">
+                            <div class="form-group">
+                                <label class="form-label" for="ReqUrgencyLevel">Mức độ ưu tiên *</label>
+                                <select class="form-control" required id="ReqUrgencyLevel" name="ReqUrgencyLevel">
+                                    <option value="">-- Chọn mức độ ưu tiên --</option>
+                                    <option value="high">Cao <span class="badge urgency-high">Khẩn cấp</span></option>
+                                    <option value="medium">Trung bình <span class="badge urgency-medium">Quan trọng</span></option>
+                                    <option value="low">Thấp <span class="badge urgency-low">Bình thường</span></option>
+                                </select>
+                                <span class="text-danger field-validation-valid" data-valmsg-for="ReqUrgencyLevel" data-valmsg-replace="true"></span>
+                            </div>
+                            @* <div class="form-group">
+                                <label class="form-label" for="ReqSupplier">Nhà cung cấp sửa chữa</label>
+                                <select class="form-control" id="ReqSupplier" name="ReqSupplier">
+                                    <option value="">-- Chọn nhà cung cấp --</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                </select>
+                                <span class="text-danger field-validation-valid" data-valmsg-for="ReqSupplier" data-valmsg-replace="true"></span>
+                            </div> *@
+                        </div>
+                    </div>
+
+                    <!-- Mô tả sự cố -->
+                    <div class="form-section">
+                        <h6 class="section-title">
+                            <i class="fas fa-file-alt me-2"></i> Mô tả sự cố
+                        </h6>
+                        <div class="form-group">
+                            <label class="form-label" for="ReqDescription">Mô tả chi tiết sự cố *</label>
+                            <textarea class="form-control form-textarea" placeholder="Mô tả chi tiết vấn đề bạn gặp phải với thiết bị..." required id="ReqDescription" name="ReqDescription"></textarea>
+                            <span class="text-danger field-validation-valid" data-valmsg-for="ReqDescription" data-valmsg-replace="true"></span>
+                        </div>
+                    </div>
+
+                    <!-- Hình ảnh đính kèm -->
+                    <div class="form-section">
+                        <h6 class="section-title">
+                            <i class="fas fa-camera me-2"></i> Hình ảnh đính kèm
+                        </h6>
+                        <div class="form-group">
+                            <label class="form-label">Tải lên hình ảnh minh họa</label>
+                            <div class="file-upload">
+                                <div class="file-upload-btn">
+                                    <i class="fas fa-upload me-1"></i> Chọn hình ảnh
+                                </div>
+                                <input type="file" id="imageUpload" accept="image/*" />
+                            </div>
+                            <small class="form-text text-muted">Tải lên hình ảnh minh họa sự cố (tối đa 5MB)</small>
+                            <div id="imagePreview" class="image-preview"></div>
+                            <input type="hidden" id="imagePath" name="ReqImgPath" value="" />
+                        </div>
+                    </div>
+
+                    <!-- Thông tin bổ sung -->
+                    <div class="form-section">
+                        <h6 class="section-title">
+                            <i class="fas fa-info-circle me-2"></i> Thông tin bổ sung
+                        </h6>
+                        <div id="additionalInfoSection" class="desktop-two-columns">
+                            <div class="form-group">
+                                <label class="form-label" for="ReqDate">Ngày yêu cầu</label>
+                                <input class="form-control" type="datetime-local"
+                                       value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")"
+                                       id="ReqDate" name="ReqDate" readonly/>
+                                <span class="text-danger field-validation-valid" data-valmsg-for="ReqDate" data-valmsg-replace="true"></span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="ReqStatus">Trạng thái</label>
+                                <select class="form-control" id="ReqStatus" name="ReqStatus" readonly>
+                                    <option value="1">Mới tạo</option>
+                                    <option value="2">Đã tiếp nhận</option>
+                                    <option value="3" selected>Chờ xử lý</option>
+                                </select>
+                                <span class="text-danger field-validation-valid" data-valmsg-for="ReqStatus" data-valmsg-replace="true"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane me-1"></i> Gửi yêu cầu
+                        </button>
+                        <a class="btn btn-secondary" href="/RepairRequest/Index">
+                            <i class="fas fa-times me-1"></i> Hủy bỏ
+                        </a>
+                    </div>
+                    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8Cj0TccuXatBgg50rmZgDNmBHg9UIWrlEVo99JS2vys7kvLmX7CVo7L0VMIuHU553zXIkGBDfoxzL2_PWMU0rniNO9Gz1NkGh_cjTgH4m2CxzBeTXN7FiOx-7H6La0DpeyPgc_bpdfxZuLyoxCigIRI" />
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hàm xử lý responsive layout
+        function handleResponsiveLayout() {
+            const width = window.innerWidth;
+
+            const equipmentInfoSection = document.getElementById('equipmentInfoSection');
+            const requestInfoSection = document.getElementById('requestInfoSection');
+            const additionalInfoSection = document.getElementById('additionalInfoSection');
+
+            if (width >= 768) {
+                // Desktop - hiển thị 2 cột
+                if (equipmentInfoSection) equipmentInfoSection.style.display = 'grid';
+                if (requestInfoSection) requestInfoSection.style.display = 'grid';
+                if (additionalInfoSection) additionalInfoSection.style.display = 'grid';
+
+                // Xóa class mobile-column nếu có
+                if (equipmentInfoSection) equipmentInfoSection.classList.remove('mobile-column');
+                if (requestInfoSection) requestInfoSection.classList.remove('mobile-column');
+                if (additionalInfoSection) additionalInfoSection.classList.remove('mobile-column');
+            }
+            else {
+                // Mobile - hiển thị 1 cột
+                if (equipmentInfoSection) {
+                    equipmentInfoSection.style.display = 'block';
+                    equipmentInfoSection.classList.add('mobile-column');
+                }
+                if (requestInfoSection) {
+                    requestInfoSection.style.display = 'block';
+                    requestInfoSection.classList.add('mobile-column');
+                }
+                if (additionalInfoSection) {
+                    additionalInfoSection.style.display = 'block';
+                    additionalInfoSection.classList.add('mobile-column');
+                }
+            }
+        }
+
+        // Xử lý xem trước hình ảnh
+        document.getElementById('imageUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // Kiểm tra kích thước file
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File ảnh không được vượt quá 5MB');
+                    this.value = '';
+                    return;
+                }
+
+                // Kiểm tra loại file
+                if (!file.type.match('image.*')) {
+                    alert('Vui lòng chọn file ảnh');
+                    this.value = '';
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('imagePreview');
+                    preview.innerHTML = `<img src="${e.target.result}" class="img-fluid" alt="Xem trước">`;
+                    preview.style.display = 'block';
+
+                    // Lưu đường dẫn ảnh (trong thực tế sẽ upload lên server)
+                    document.getElementById('imagePath').value = 'uploaded/' + file.name;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Xử lý tự động điền thông tin người dùng nếu đã đăng nhập
+        window.addEventListener('load', function() {
+            handleResponsiveLayout();
+
+            // Giả sử có thông tin người dùng từ session
+            const currentUserId = '';
+            const currentUserName = '';
+
+            if (currentUserId && document.getElementById('ReqIdUser')) {
+                document.getElementById('ReqIdUser').value = currentUserId;
+
+                // Disable trường người dùng nếu đã có giá trị
+                document.getElementById('ReqIdUser').disabled = true;
+            }
+        });
+
+        window.addEventListener('resize', handleResponsiveLayout);
+
+        // Xác nhận trước khi gửi form
+        document.getElementById('repairRequestForm').addEventListener('submit', function(e) {
+            const equipment = document.getElementById('ReqIdEquip').value;
+            const description = document.getElementById('ReqDescription').value;
+
+            if (!equipment) {
+                alert('Vui lòng chọn thiết bị cần sửa chữa');
+                e.preventDefault();
+                return;
+            }
+
+            if (!description.trim()) {
+                alert('Vui lòng mô tả sự cố cần sửa chữa');
+                e.preventDefault();
+                return;
+            }
+
+            if (confirm('Bạn có chắc chắn muốn gửi yêu cầu sửa chữa này?')) {
+                // Cho phép submit form
+                return true;
+            } else {
+                e.preventDefault();
+                return false;
+            }
+        });
+    </script>
+
+
+    <!-- Visual Studio Browser Link -->
+    <script type="text/javascript" src="/_vs/browserLink" async="async" id="__browserLink_initializationData" data-requestId="bc616570ead6424da7800f3aa5712207" data-requestMappingFromServer="false" data-connectUrl="http://localhost:49527/b9c44d2ccb244778807e17be668aa5da/browserLink"></script>
+    <!-- End Browser Link -->
+    <script src="/_framework/aspnetcore-browser-refresh.js"></script>
+</body>
+</html>

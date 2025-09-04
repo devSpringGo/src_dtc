@@ -1,0 +1,85 @@
+﻿@model mng_equipment_xt_dtc.Models.Entities.MngEqRepairHistory
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1>Edit</h1>
+
+<h4>MngEqRepairHistory</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="RhId" />
+            <div class="form-group">
+                <label asp-for="RhIdEquip" class="control-label"></label>
+                <select asp-for="RhIdEquip" class="form-control" asp-items="ViewBag.RhIdEquip"></select>
+                <span asp-validation-for="RhIdEquip" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RhIdTechnical" class="control-label"></label>
+                <select asp-for="RhIdTechnical" class="form-control" asp-items="ViewBag.RhIdTechnical"></select>
+                <span asp-validation-for="RhIdTechnical" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RhIdReq" class="control-label"></label>
+                <select asp-for="RhIdReq" class="form-control" asp-items="ViewBag.RhIdReq"></select>
+                <span asp-validation-for="RhIdReq" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RhCreatedDate" class="control-label"></label>
+                <input asp-for="RhCreatedDate" class="form-control" />
+                <span asp-validation-for="RhCreatedDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RhEstimateDate" class="control-label"></label>
+                <input asp-for="RhEstimateDate" class="form-control" />
+                <span asp-validation-for="RhEstimateDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RhRepairDate" class="control-label"></label>
+                <input asp-for="RhRepairDate" class="form-control" />
+                <span asp-validation-for="RhRepairDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RhDescription" class="control-label"></label>
+                <input asp-for="RhDescription" class="form-control" />
+                <span asp-validation-for="RhDescription" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RhCost" class="control-label"></label>
+                <input asp-for="RhCost" class="form-control" />
+                <span asp-validation-for="RhCost" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RhTypeRepair" class="control-label"></label>
+                <input asp-for="RhTypeRepair" class="form-control" />
+                <span asp-validation-for="RhTypeRepair" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RhApproveBy" class="control-label"></label>
+                <input asp-for="RhApproveBy" class="form-control" />
+                <span asp-validation-for="RhApproveBy" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RhStatus" class="control-label"></label>
+                <input asp-for="RhStatus" class="form-control" />
+                <span asp-validation-for="RhStatus" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

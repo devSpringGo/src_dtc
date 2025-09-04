@@ -1,0 +1,211 @@
+﻿@using mng_equipment_xt_dtc.Models.Entities
+@model QuyenSd
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Create</title>
+</head>
+<body>
+
+<h4>QuyenSd</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="TenUser" class="control-label"></label>
+                <input asp-for="TenUser" class="form-control" />
+                <span asp-validation-for="TenUser" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MaNv" class="control-label"></label>
+                <select asp-for="MaNv" class ="form-control" asp-items="ViewBag.MaNv"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="MaPb" class="control-label"></label>
+                <select asp-for="MaPb" class ="form-control" asp-items="ViewBag.MaPb"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="Password" class="control-label"></label>
+                <input asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PhanQuyen" class="control-label"></label>
+                <input asp-for="PhanQuyen" class="form-control" />
+                <span asp-validation-for="PhanQuyen" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="TruyCap" /> @Html.DisplayNameFor(model => model.TruyCap)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="GhiChu" class="control-label"></label>
+                <input asp-for="GhiChu" class="form-control" />
+                <span asp-validation-for="GhiChu" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LoaiPm" class="control-label"></label>
+                <input asp-for="LoaiPm" class="form-control" />
+                <span asp-validation-for="LoaiPm" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="QuyenTruyCap" class="control-label"></label>
+                <input asp-for="QuyenTruyCap" class="form-control" />
+                <span asp-validation-for="QuyenTruyCap" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PhanNhomQl" class="control-label"></label>
+                <input asp-for="PhanNhomQl" class="form-control" />
+                <span asp-validation-for="PhanNhomQl" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DuocPhep" class="control-label"></label>
+                <input asp-for="DuocPhep" class="form-control" />
+                <span asp-validation-for="DuocPhep" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Idud" class="control-label"></label>
+                <input asp-for="Idud" class="form-control" />
+                <span asp-validation-for="Idud" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TaiLieuUser" class="control-label"></label>
+                <input asp-for="TaiLieuUser" class="form-control" />
+                <span asp-validation-for="TaiLieuUser" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ShareFile" class="control-label"></label>
+                <input asp-for="ShareFile" class="form-control" />
+                <span asp-validation-for="ShareFile" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StDayOff" class="control-label"></label>
+                <input asp-for="StDayOff" class="form-control" />
+                <span asp-validation-for="StDayOff" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ChiNhanh" class="control-label"></label>
+                <input asp-for="ChiNhanh" class="form-control" />
+                <span asp-validation-for="ChiNhanh" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SendPassWord" class="control-label"></label>
+                <input asp-for="SendPassWord" class="form-control" />
+                <span asp-validation-for="SendPassWord" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SendUserName" class="control-label"></label>
+                <input asp-for="SendUserName" class="form-control" />
+                <span asp-validation-for="SendUserName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SmtpServerPort" class="control-label"></label>
+                <input asp-for="SmtpServerPort" class="form-control" />
+                <span asp-validation-for="SmtpServerPort" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SmtpServer" class="control-label"></label>
+                <input asp-for="SmtpServer" class="form-control" />
+                <span asp-validation-for="SmtpServer" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="QuyenTruyCapWeb" class="control-label"></label>
+                <input asp-for="QuyenTruyCapWeb" class="form-control" />
+                <span asp-validation-for="QuyenTruyCapWeb" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SmtpDeadline" class="control-label"></label>
+                <input asp-for="SmtpDeadline" class="form-control" />
+                <span asp-validation-for="SmtpDeadline" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UyQuyen" class="control-label"></label>
+                <input asp-for="UyQuyen" class="form-control" />
+                <span asp-validation-for="UyQuyen" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AutSale" class="control-label"></label>
+                <input asp-for="AutSale" class="form-control" />
+                <span asp-validation-for="AutSale" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PathDataFile" class="control-label"></label>
+                <input asp-for="PathDataFile" class="form-control" />
+                <span asp-validation-for="PathDataFile" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PathImg" class="control-label"></label>
+                <input asp-for="PathImg" class="form-control" />
+                <span asp-validation-for="PathImg" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdMay" class="control-label"></label>
+                <input asp-for="IdMay" class="form-control" />
+                <span asp-validation-for="IdMay" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TapTinCc" class="control-label"></label>
+                <input asp-for="TapTinCc" class="form-control" />
+                <span asp-validation-for="TapTinCc" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="KeyDoticom" class="control-label"></label>
+                <input asp-for="KeyDoticom" class="form-control" />
+                <span asp-validation-for="KeyDoticom" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LuuTru" class="control-label"></label>
+                <input asp-for="LuuTru" class="form-control" />
+                <span asp-validation-for="LuuTru" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FontSys" class="control-label"></label>
+                <input asp-for="FontSys" class="form-control" />
+                <span asp-validation-for="FontSys" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PhanQuyenPos" class="control-label"></label>
+                <input asp-for="PhanQuyenPos" class="form-control" />
+                <span asp-validation-for="PhanQuyenPos" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FontMenu" class="control-label"></label>
+                <input asp-for="FontMenu" class="form-control" />
+                <span asp-validation-for="FontMenu" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LockCong" class="control-label"></label>
+                <input asp-for="LockCong" class="form-control" />
+                <span asp-validation-for="LockCong" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Status" class="control-label"></label>
+                <input asp-for="Status" class="form-control" />
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+</body>
+</html>

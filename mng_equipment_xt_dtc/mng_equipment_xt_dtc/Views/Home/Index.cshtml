@@ -1,0 +1,228 @@
+﻿@model mng_equipment_xt_dtc.Models.ViewModels.Dashboard.UserViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_AdminLayout";
+}
+
+<div class="row">
+    <!-- Stat Cards -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-primary h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <div class="text-xs fw-bold text-primary text-uppercase mb-1">Tổng User</div>
+                        <div class="h5 mb-0 fw-bold text-gray-800">
+                            @(Model.TotalAdmin + Model.TotalManage + Model.TotalStaff)
+                        </div>
+                        <div class="mt-2 text-success small">
+                            <i class="fas fa-arrow-up me-1"></i>12% so với tháng trước
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-users fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-success h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <div class="text-xs fw-bold text-success text-uppercase mb-1">Tài khoản Active</div>
+                        <div class="h5 mb-0 fw-bold text-gray-800">1,894</div>
+                        <div class="mt-2 text-success small">
+                            <i class="fas fa-arrow-up me-1"></i>8% so với tháng trước
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-user-check fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-info h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <div class="text-xs fw-bold text-info text-uppercase mb-1">Yêu cầu mới</div>
+                        <div class="h5 mb-0 fw-bold text-gray-800">124</div>
+                        <div class="mt-2 text-danger small">
+                            <i class="fas fa-arrow-down me-1"></i>3% so với tháng trước
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-clipboard-list fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-warning h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <div class="text-xs fw-bold text-warning text-uppercase mb-1">Tỷ lệ phản hồi</div>
+                        <div class="h5 mb-0 fw-bold text-gray-800">92%</div>
+                        <div class="mt-2 text-success small">
+                            <i class="fas fa-arrow-up me-1"></i>5% so với tháng trước
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-comments fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Area Chart -->
+    <div class="col-xl-8 col-lg-7">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 fw-bold text-primary">Tổng quan hoạt động</h6>
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <a class="dropdown-item" href="#">Xuất báo cáo</a>
+                        <a class="dropdown-item" href="#">Cài đặt</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="chart-area">
+                    <canvas id="activityChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie Chart -->
+    <div class="col-xl-4 col-lg-5">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 fw-bold text-primary">Phân loại User</h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-pie pt-4 pb-2">
+                    <canvas id="userTypeChart" height="250"></canvas>
+                </div>
+                <div class="mt-4 text-center small">
+                    <span class="me-3">
+                        <i class="fas fa-circle text-primary"></i> Admin
+                    </span>
+                    <span class="me-3">
+                        <i class="fas fa-circle text-success"></i> Moderator
+                    </span>
+                    <span class="me-3">
+                        <i class="fas fa-circle text-info"></i> User
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                <h6 class="m-0 fw-bold text-primary">Yêu cầu gần đây</h6>
+                <a href="#" class="btn btn-sm btn-primary">Xem tất cả</a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover" width="100%" cellspacing="0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Người gửi</th>
+                                <th>Loại yêu cầu</th>
+                                <th>Trạng thái</th>
+                                <th>Ngày tạo</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>REQ-001</td>
+                                <td>Nguyễn Văn A</td>
+                                <td>Hỗ trợ kỹ thuật</td>
+                                <td><span class="badge bg-warning">Đang xử lý</span></td>
+                                <td>20/10/2023</td>
+                                <td>
+                                    <button class="btn btn-sm btn-info">Xem</button>
+                                    <button class="btn btn-sm btn-primary">Phản hồi</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>REQ-002</td>
+                                <td>Trần Thị B</td>
+                                <td>Yêu cầu tài khoản</td>
+                                <td><span class="badge bg-success">Hoàn thành</span></td>
+                                <td>19/10/2023</td>
+                                <td>
+                                    <button class="btn btn-sm btn-info">Xem</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>REQ-003</td>
+                                <td>Lê Văn C</td>
+                                <td>Báo lỗi hệ thống</td>
+                                <td><span class="badge bg-danger">Đã hủy</span></td>
+                                <td>18/10/2023</td>
+                                <td>
+                                    <button class="btn btn-sm btn-info">Xem</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>REQ-004</td>
+                                <td>Phạm Thị D</td>
+                                <td>Cập nhật thông tin</td>
+                                <td><span class="badge bg-primary">Mới</span></td>
+                                <td>18/10/2023</td>
+                                <td>
+                                    <button class="btn btn-sm btn-info">Xem</button>
+                                    <button class="btn btn-sm btn-primary">Phản hồi</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>REQ-005</td>
+                                <td>Hoàng Văn E</td>
+                                <td>Hỗ trợ kỹ thuật</td>
+                                <td><span class="badge bg-warning">Đang xử lý</span></td>
+                                <td>17/10/2023</td>
+                                <td>
+                                    <button class="btn btn-sm btn-info">Xem</button>
+                                    <button class="btn btn-sm btn-primary">Phản hồi</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Chart initialization would go here
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Charts would be initialized here with Chart.js');
+        });
+    </script>
+}

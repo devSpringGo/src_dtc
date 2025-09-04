@@ -1,0 +1,444 @@
+﻿@model IEnumerable<mng_equipment_xt_dtc.Models.Entities.MngEqRepairHistory>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Lịch Sử Sửa Chữa</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional styles specific to this page */
+        .badge {
+            padding: 0.35em 0.65em;
+            font-size: 0.75em;
+            font-weight: 700;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+            border-radius: 0.25rem;
+        }
+
+        .btn-group .btn {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+        }
+
+        .table th, .table td {
+            vertical-align: middle;
+        }
+
+        .form-check-input {
+            margin: 0;
+        }
+
+        .pagination {
+            margin-bottom: 0;
+        }
+
+        .page-item.active .page-link {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .page-link {
+            color: var(--primary-color);
+        }
+
+        .form-select, .form-control {
+            border: 1px solid var(--border-color);
+            border-radius: 0.35rem;
+            padding: 0.375rem 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .status-badge {
+            padding: 0.4em 0.8em;
+            font-size: 0.75em;
+        }
+
+        .description-cell {
+            max-width: 250px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .cost-cell {
+            font-weight: 600;
+            color: var(--success-color);
+        }
+
+        .late-badge {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .on-time-badge {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Content -->
+    <div class="page-content">
+        <!-- Filter and Search -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Bộ Lọc & Tìm Kiếm</h5>
+                    <button class="btn btn-sm btn-primary" id="toggleFilter">
+                        <i class="fas fa-filter"></i> Lọc
+                    </button>
+                </div>
+            </div>
+            <div class="card-body" id="filterSection">
+                <div class="row">
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <label for="searchInput" class="form-label">Tìm kiếm</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="searchInput" placeholder="Mã sửa chữa, thiết bị...">
+                            <button class="btn btn-outline-secondary" type="button">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <label for="equipmentFilter" class="form-label">Thiết bị</label>
+                        <select class="form-select" id="equipmentFilter">
+                            <option value="">Tất cả</option>
+                            <option value="1">Máy tính Dell Precision 3450</option>
+                            <option value="2">Máy in HP LaserJet Pro</option>
+                            <option value="3">Switch Cisco Catalyst 2960</option>
+                            <option value="4">Máy chiếu Epson EB-U05</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <label for="statusFilter" class="form-label">Trạng thái</label>
+                        <select class="form-select" id="statusFilter">
+                            <option value="">Tất cả</option>
+                            <option value="completed">Hoàn thành</option>
+                            <option value="in-progress">Đang thực hiện</option>
+                            <option value="cancelled">Đã hủy</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <label for="technicalFilter" class="form-label">Kỹ thuật viên</label>
+                        <select class="form-select" id="technicalFilter">
+                            <option value="">Tất cả</option>
+                            <option value="KT001">Nguyễn Văn Kỹ Thuật</option>
+                            <option value="KT002">Trần Thị Sửa Chữa</option>
+                            <option value="KT003">Lê Văn Bảo Trì</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <label for="repairTypeFilter" class="form-label">Loại sửa chữa</label>
+                        <select class="form-select" id="repairTypeFilter">
+                            <option value="">Tất cả</option>
+                            <option value="1">Bảo trì định kỳ</option>
+                            <option value="2">Sửa chữa phòng ngừa</option>
+                            <option value="3">Sửa chữa khắc phục</option>
+                            <option value="4">Sửa chữa khẩn cấp</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <label for="createdDateFrom" class="form-label">Ngày tạo từ</label>
+                        <input type="date" class="form-control" id="createdDateFrom">
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <label for="createdDateTo" class="form-label">Đến ngày</label>
+                        <input type="date" class="form-control" id="createdDateTo">
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <label for="costFilter" class="form-label">Chi phí</label>
+                        <select class="form-select" id="costFilter">
+                            <option value="">Tất cả</option>
+                            <option value="low">Dưới 5 triệu</option>
+                            <option value="medium">5 - 10 triệu</option>
+                            <option value="high">Trên 10 triệu</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-end">
+                    <button class="btn btn-secondary me-2">
+                        <i class="fas fa-redo"></i> Đặt lại
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-filter"></i> Áp dụng
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Repair History Table -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Lịch Sử Sửa Chữa Thiết Bị</h5>
+                <div>
+                    <button class="btn btn-success me-2">
+                        <i class="fas fa-file-export me-1"></i> Xuất Excel
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus me-1"></i> Thêm lịch sử
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <input class="form-check-input" type="checkbox" id="selectAll">
+                                </th>
+                                <th>Mã SC</th>
+                                <th>Thiết bị</th>
+                                <th>Mã YC</th>
+                                <th>Kỹ thuật viên</th>
+                                <th>Ngày tạo</th>
+                                <th>Ngày dự kiến</th>
+                                <th>Ngày sửa</th>
+                                <th>Loại sửa chữa</th>
+                                <th>Mô tả</th>
+                                <th>Chi phí</th>
+                                <th>Người phê duyệt</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <input class="form-check-input" type="checkbox">
+                                </td>
+                                <td>SC001</td>
+                                <td>Máy tính Dell Precision 3450</td>
+                                <td>YC001</td>
+                                <td>Nguyễn Văn Kỹ Thuật</td>
+                                <td>16/11/2023</td>
+                                <td>
+                                    <span>18/11/2023</span>
+                                    <span class="badge on-time-badge ms-1">Đúng hẹn</span>
+                                </td>
+                                <td>17/11/2023</td>
+                                <td>Sửa chữa khắc phục</td>
+                                <td class="description-cell">Thay thế nguồn máy tính, vệ sinh bụi bẩn</td>
+                                <td class="cost-cell">2.500.000 ₫</td>
+                                <td>Trần Quản Lý</td>
+                                <td><span class="badge bg-success status-badge">Hoàn thành</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button class="btn btn-sm btn-info" title="Xem chi tiết">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-warning" title="Chỉnh sửa">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-secondary" title="Xem vật tư">
+                                            <i class="fas fa-tools"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input class="form-check-input" type="checkbox">
+                                </td>
+                                <td>SC002</td>
+                                <td>Máy in HP LaserJet Pro</td>
+                                <td>YC002</td>
+                                <td>Trần Thị Sửa Chữa</td>
+                                <td>13/11/2023</td>
+                                <td>
+                                    <span>15/11/2023</span>
+                                    <span class="badge late-badge ms-1">Trễ 2 ngày</span>
+                                </td>
+                                <td>17/11/2023</td>
+                                <td>Sửa chữa phòng ngừa</td>
+                                <td class="description-cell">Thay trống mực, làm sạch đầu phun, căn chỉnh</td>
+                                <td class="cost-cell">1.800.000 ₫</td>
+                                <td>Lê Quản Lý</td>
+                                <td><span class="badge bg-success status-badge">Hoàn thành</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button class="btn btn-sm btn-info" title="Xem chi tiết">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-warning" title="Chỉnh sửa">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-secondary" title="Xem vật tư">
+                                            <i class="fas fa-tools"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input class="form-check-input" type="checkbox">
+                                </td>
+                                <td>SC003</td>
+                                <td>Switch Cisco Catalyst 2960</td>
+                                <td>YC003</td>
+                                <td>Lê Văn Bảo Trì</td>
+                                <td>11/11/2023</td>
+                                <td>
+                                    <span>13/11/2023</span>
+                                    <span class="badge on-time-badge ms-1">Đúng hẹn</span>
+                                </td>
+                                <td>13/11/2023</td>
+                                <td>Sửa chữa khẩn cấp</td>
+                                <td class="description-cell">Thay thế module quang, cập nhật firmware</td>
+                                <td class="cost-cell">8.200.000 ₫</td>
+                                <td>Phạm Quản Lý</td>
+                                <td><span class="badge bg-success status-badge">Hoàn thành</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button class="btn btn-sm btn-info" title="Xem chi tiết">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-warning" title="Chỉnh sửa">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-secondary" title="Xem vật tư">
+                                            <i class="fas fa-tools"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input class="form-check-input" type="checkbox">
+                                </td>
+                                <td>SC004</td>
+                                <td>Máy chiếu Epson EB-U05</td>
+                                <td>YC004</td>
+                                <td>Nguyễn Văn Kỹ Thuật</td>
+                                <td>09/11/2023</td>
+                                <td>
+                                    <span>12/11/2023</span>
+                                </td>
+                                <td>-</td>
+                                <td>Bảo trì định kỳ</td>
+                                <td class="description-cell">Vệ sinh bụi, kiểm tra hệ thống làm mát</td>
+                                <td class="cost-cell">-</td>
+                                <td>-</td>
+                                <td><span class="badge bg-secondary status-badge">Đã hủy</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button class="btn btn-sm btn-info" title="Xem chi tiết">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-warning" title="Chỉnh sửa">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-secondary" title="Xem vật tư">
+                                            <i class="fas fa-tools"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input class="form-check-input" type="checkbox">
+                                </td>
+                                <td>SC005</td>
+                                <td>Máy tính xách tay Lenovo ThinkPad</td>
+                                <td>YC005</td>
+                                <td>Trần Thị Sửa Chữa</td>
+                                <td>06/11/2023</td>
+                                <td>
+                                    <span>10/11/2023</span>
+                                    <span class="badge on-time-badge ms-1">Đúng hẹn</span>
+                                </td>
+                                <td>09/11/2023</td>
+                                <td>Sửa chữa khắc phục</td>
+                                <td class="description-cell">Thay thế màn hình, kiểm tra pin</td>
+                                <td class="cost-cell">5.700.000 ₫</td>
+                                <td>Hoàng Quản Lý</td>
+                                <td><span class="badge bg-success status-badge">Hoàn thành</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button class="btn btn-sm btn-info" title="Xem chi tiết">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-warning" title="Chỉnh sửa">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-secondary" title="Xem vật tư">
+                                            <i class="fas fa-tools"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <nav aria-label="Page navigation">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Trước</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Sau</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Xử lý toggle filter section
+        document.getElementById('toggleFilter').addEventListener('click', function() {
+            const filterSection = document.getElementById('filterSection');
+            filterSection.style.display = filterSection.style.display === 'none' ? 'block' : 'none';
+        });
+
+        // Xử lý select all checkbox
+        document.getElementById('selectAll').addEventListener('change', function() {
+            const checkboxes = document.querySelectorAll('tbody .form-check-input');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+        });
+
+        // Xử lý tính toán và hiển thị trạng thái đúng hẹn/trễ hẹn
+        document.querySelectorAll('tbody tr').forEach(row => {
+            const estimateDateCell = row.querySelector('td:nth-child(7)');
+            const repairDateCell = row.querySelector('td:nth-child(8)');
+
+            if (estimateDateCell && repairDateCell) {
+                const estimateText = estimateDateCell.querySelector('span:first-child').textContent;
+                const repairText = repairDateCell.textContent;
+
+                // Chỉ xử lý nếu có cả ngày dự kiến và ngày sửa thực tế
+                if (estimateText && estimateText !== '-' && repairText && repairText !== '-') {
+                    // Trong thực tế, sẽ so sánh ngày thực tế
+                    // Ở đây chỉ minh họa UI nên giả định một số bản ghi bị trễ
+                    if (row.querySelector('.late-badge')) {
+                        // Đã có badge trễ, không cần xử lý thêm
+                    } else if (row.querySelector('.on-time-badge')) {
+                        // Đã có badge đúng hẹn, không cần xử lý thêm
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

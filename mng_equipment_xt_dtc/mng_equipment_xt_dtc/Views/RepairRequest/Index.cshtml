@@ -1,0 +1,439 @@
+﻿@model IEnumerable<mng_equipment_xt_dtc.Models.Entities.MngEqRepairRequest>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Yêu Cầu Sửa Chữa</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional styles specific to this page */
+        .badge {
+            padding: 0.35em 0.65em;
+            font-size: 0.75em;
+            font-weight: 700;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+            border-radius: 0.25rem;
+        }
+
+        .btn-group .btn {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+        }
+
+        .table th, .table td {
+            vertical-align: middle;
+        }
+
+        .form-check-input {
+            margin: 0;
+        }
+
+        .pagination {
+            margin-bottom: 0;
+        }
+
+        .page-item.active .page-link {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .page-link {
+            color: var(--primary-color);
+        }
+
+        .form-select, .form-control {
+            border: 1px solid var(--border-color);
+            border-radius: 0.35rem;
+            padding: 0.375rem 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .urgency-high {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .urgency-medium {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .urgency-low {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-badge {
+            padding: 0.4em 0.8em;
+            font-size: 0.75em;
+        }
+
+        .description-cell {
+            max-width: 250px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .img-thumbnail {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Content -->
+    <div class="page-content">
+        <!-- Filter and Search -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Bộ Lọc & Tìm Kiếm</h5>
+                    <button class="btn btn-sm btn-primary" id="toggleFilter">
+                        <i class="fas fa-filter"></i> Lọc
+                    </button>
+                </div>
+            </div>
+            <div class="card-body" id="filterSection">
+                <div class="row">
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <label for="searchInput" class="form-label">Tìm kiếm</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="searchInput" placeholder="Mã yêu cầu, thiết bị...">
+                            <button class="btn btn-outline-secondary" type="button">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <label for="equipmentFilter" class="form-label">Thiết bị</label>
+                        <select class="form-select" id="equipmentFilter">
+                            <option value="">Tất cả</option>
+                            <option value="1">Máy tính Dell Precision 3450</option>
+                            <option value="2">Máy in HP LaserJet Pro</option>
+                            <option value="3">Switch Cisco Catalyst 2960</option>
+                            <option value="4">Máy chiếu Epson EB-U05</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <label for="statusFilter" class="form-label">Trạng thái</label>
+                        <select class="form-select" id="statusFilter">
+                            <option value="">Tất cả</option>
+                            <option value="1">Mới tạo</option>
+                            <option value="2">Đã tiếp nhận</option>
+                            <option value="3">Đang sửa chữa</option>
+                            <option value="4">Hoàn thành</option>
+                            <option value="5">Đã hủy</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <label for="urgencyFilter" class="form-label">Mức độ ưu tiên</label>
+                        <select class="form-select" id="urgencyFilter">
+                            <option value="">Tất cả</option>
+                            <option value="high">Cao</option>
+                            <option value="medium">Trung bình</option>
+                            <option value="low">Thấp</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <label for="requestDateFrom" class="form-label">Ngày yêu cầu từ</label>
+                        <input type="date" class="form-control" id="requestDateFrom">
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <label for="requestDateTo" class="form-label">Đến ngày</label>
+                        <input type="date" class="form-control" id="requestDateTo">
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <label for="userFilter" class="form-label">Người yêu cầu</label>
+                        <select class="form-select" id="userFilter">
+                            <option value="">Tất cả</option>
+                            <option value="NV001">Nguyễn Văn A</option>
+                            <option value="NV002">Trần Thị B</option>
+                            <option value="NV003">Lê Văn C</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <label for="supplierFilter" class="form-label">Nhà cung cấp</label>
+                        <select class="form-select" id="supplierFilter">
+                            <option value="">Tất cả</option>
+                            <option value="1">Công ty TNHH Thiết bị Văn phòng</option>
+                            <option value="2">Công ty CP Công nghệ Số</option>
+                            <option value="3">Công ty TNHH TM&DV Tin học</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-end">
+                    <button class="btn btn-secondary me-2">
+                        <i class="fas fa-redo"></i> Đặt lại
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-filter"></i> Áp dụng
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Repair Requests Table -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Danh Sách Yêu Cầu Sửa Chữa</h5>
+                <div>
+                    <button class="btn btn-success me-2">
+                        <i class="fas fa-file-export me-1"></i> Xuất Excel
+                    </button>
+                    @* <button class="btn btn-primary">
+                        <i class="fas fa-plus me-1"></i> Tạo yêu cầu
+                    </button> *@
+                    <a asp-action="Create" class="btn btn-primary"><i class="fas fa-plus me-1"></i> Tạo yêu cầu</a>
+
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <input class="form-check-input" type="checkbox" id="selectAll">
+                                </th>
+                                <th>Mã YC</th>
+                                <th>Thiết bị</th>
+                                <th>Người yêu cầu</th>
+                                <th>Ngày yêu cầu</th>
+                                <th>Mức độ ưu tiên</th>
+                                <th>Mô tả</th>
+                                <th>Hình ảnh</th>
+                                <th>Nhà cung cấp</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <input class="form-check-input" type="checkbox">
+                                </td>
+                                <td>YC001</td>
+                                <td>Máy tính Dell Precision 3450</td>
+                                <td>Nguyễn Văn A</td>
+                                <td>15/11/2023</td>
+                                <td><span class="badge urgency-high">Cao</span></td>
+                                <td class="description-cell">Máy không khởi động được, có tiếng kêu lạ từ nguồn</td>
+                                <td>
+                                    <img src="https://via.placeholder.com/40" alt="Hình ảnh" class="img-thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal" data-image="https://via.placeholder.com/400">
+                                </td>
+                                <td>Công ty TNHH Thiết bị Văn phòng</td>
+                                <td><span class="badge bg-info status-badge">Đã tiếp nhận</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button class="btn btn-sm btn-info" title="Xem chi tiết">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-warning" title="Chỉnh sửa">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-success" title="Cập nhật trạng thái">
+                                            <i class="fas fa-sync-alt"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input class="form-check-input" type="checkbox">
+                                </td>
+                                <td>YC002</td>
+                                <td>Máy in HP LaserJet Pro</td>
+                                <td>Trần Thị B</td>
+                                <td>12/11/2023</td>
+                                <td><span class="badge urgency-medium">Trung bình</span></td>
+                                <td class="description-cell">Máy in bị kẹt giấy, in ra bản mờ</td>
+                                <td>
+                                    <img src="https://via.placeholder.com/40" alt="Hình ảnh" class="img-thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal" data-image="https://via.placeholder.com/400">
+                                </td>
+                                <td>Công ty CP Công nghệ Số</td>
+                                <td><span class="badge bg-warning status-badge">Đang sửa chữa</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button class="btn btn-sm btn-info" title="Xem chi tiết">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-warning" title="Chỉnh sửa">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-success" title="Cập nhật trạng thái">
+                                            <i class="fas fa-sync-alt"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input class="form-check-input" type="checkbox">
+                                </td>
+                                <td>YC003</td>
+                                <td>Switch Cisco Catalyst 2960</td>
+                                <td>Lê Văn C</td>
+                                <td>10/11/2023</td>
+                                <td><span class="badge urgency-high">Cao</span></td>
+                                <td class="description-cell">Mất kết nối mạng, đèn báo lỗi nhấp nháy liên tục</td>
+                                <td>
+                                    <img src="https://via.placeholder.com/40" alt="Hình ảnh" class="img-thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal" data-image="https://via.placeholder.com/400">
+                                </td>
+                                <td>Công ty TNHH TM&DV Tin học</td>
+                                <td><span class="badge bg-success status-badge">Hoàn thành</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button class="btn btn-sm btn-info" title="Xem chi tiết">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-warning" title="Chỉnh sửa">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-success" title="Cập nhật trạng thái">
+                                            <i class="fas fa-sync-alt"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input class="form-check-input" type="checkbox">
+                                </td>
+                                <td>YC004</td>
+                                <td>Máy chiếu Epson EB-U05</td>
+                                <td>Phạm Thị D</td>
+                                <td>08/11/2023</td>
+                                <td><span class="badge urgency-low">Thấp</span></td>
+                                <td class="description-cell">Hình ảnh mờ, màu sắc không chính xác</td>
+                                <td>
+                                    <img src="https://via.placeholder.com/40" alt="Hình ảnh" class="img-thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal" data-image="https://via.placeholder.com/400">
+                                </td>
+                                <td>Công ty TNHH Thiết bị Văn phòng</td>
+                                <td><span class="badge bg-secondary status-badge">Đã hủy</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button class="btn btn-sm btn-info" title="Xem chi tiết">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-warning" title="Chỉnh sửa">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-success" title="Cập nhật trạng thái">
+                                            <i class="fas fa-sync-alt"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input class="form-check-input" type="checkbox">
+                                </td>
+                                <td>YC005</td>
+                                <td>Máy tính xách tay Lenovo ThinkPad</td>
+                                <td>Hoàng Văn E</td>
+                                <td>05/11/2023</td>
+                                <td><span class="badge urgency-medium">Trung bình</span></td>
+                                <td class="description-cell">Màn hình bị giật, pin nhanh hết</td>
+                                <td>
+                                    <img src="https://via.placeholder.com/40" alt="Hình ảnh" class="img-thumbnail" data-bs-toggle="modal" data-bs-target="#imageModal" data-image="https://via.placeholder.com/400">
+                                </td>
+                                <td>Công ty CP Công nghệ Số</td>
+                                <td><span class="badge bg-primary status-badge">Mới tạo</span></td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button class="btn btn-sm btn-info" title="Xem chi tiết">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-warning" title="Chỉnh sửa">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-success" title="Cập nhật trạng thái">
+                                            <i class="fas fa-sync-alt"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <nav aria-label="Page navigation">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Trước</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Sau</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Hình ảnh sự cố</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="modalImage" src="" alt="Hình ảnh sự cố" class="img-fluid">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Xử lý toggle filter section
+        document.getElementById('toggleFilter').addEventListener('click', function() {
+            const filterSection = document.getElementById('filterSection');
+            filterSection.style.display = filterSection.style.display === 'none' ? 'block' : 'none';
+        });
+
+        // Xử lý select all checkbox
+        document.getElementById('selectAll').addEventListener('change', function() {
+            const checkboxes = document.querySelectorAll('tbody .form-check-input');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+        });
+
+        // Xử lý hiển thị hình ảnh lớn trong modal
+        const imageModal = document.getElementById('imageModal');
+        if (imageModal) {
+            imageModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const imageUrl = button.getAttribute('data-image');
+                const modalImage = document.getElementById('modalImage');
+                modalImage.src = imageUrl;
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,681 @@
+﻿@* @model mng_equipment_xt_dtc.Models.Entities.NhanVien
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1>Edit</h1>
+
+<h4>NhanVien</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Id" class="control-label"></label>
+                <input asp-for="Id" class="form-control" value="@ViewBag.UserId"/>
+                <span asp-validation-for="Id" class="text-danger"></span>
+            </div>
+            <input type="hidden" asp-for="MaNv" />
+            <div class="form-group">
+                <label asp-for="MaPb" class="control-label"></label>
+                <select asp-for="MaPb" class="form-control" asp-items="ViewBag.MaPb"></select>
+                <span asp-validation-for="MaPb" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HoVaTen" class="control-label"></label>
+                <input asp-for="HoVaTen" class="form-control" />
+                <span asp-validation-for="HoVaTen" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TenKhongDau" class="control-label"></label>
+                <input asp-for="TenKhongDau" class="form-control" />
+                <span asp-validation-for="TenKhongDau" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SoCmnd" class="control-label"></label>
+                <input asp-for="SoCmnd" class="form-control" />
+                <span asp-validation-for="SoCmnd" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgaySinh" class="control-label"></label>
+                <input asp-for="NgaySinh" class="form-control" />
+                <span asp-validation-for="NgaySinh" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DienThoai" class="control-label"></label>
+                <input asp-for="DienThoai" class="form-control" />
+                <span asp-validation-for="DienThoai" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DiaChi" class="control-label"></label>
+                <input asp-for="DiaChi" class="form-control" />
+                <span asp-validation-for="DiaChi" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MaChucVu" class="control-label"></label>
+                <input asp-for="MaChucVu" class="form-control" />
+                <span asp-validation-for="MaChucVu" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ChucVu" class="control-label"></label>
+                <input asp-for="ChucVu" class="form-control" />
+                <span asp-validation-for="ChucVu" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TonDau" class="control-label"></label>
+                <input asp-for="TonDau" class="form-control" />
+                <span asp-validation-for="TonDau" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayNghiCb" class="control-label"></label>
+                <input asp-for="NgayNghiCb" class="form-control" />
+                <span asp-validation-for="NgayNghiCb" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayDauLamViec" class="control-label"></label>
+                <input asp-for="NgayDauLamViec" class="form-control" />
+                <span asp-validation-for="NgayDauLamViec" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Gio" class="control-label"></label>
+                <input asp-for="Gio" class="form-control" />
+                <span asp-validation-for="Gio" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="GhiChu" class="control-label"></label>
+                <input asp-for="GhiChu" class="form-control" />
+                <span asp-validation-for="GhiChu" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="Act" /> @Html.DisplayNameFor(model => model.Act)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="QuanHe" class="control-label"></label>
+                <input asp-for="QuanHe" class="form-control" />
+                <span asp-validation-for="QuanHe" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HeSo" class="control-label"></label>
+                <input asp-for="HeSo" class="form-control" />
+                <span asp-validation-for="HeSo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="GioiTinh" class="control-label"></label>
+                <input asp-for="GioiTinh" class="form-control" />
+                <span asp-validation-for="GioiTinh" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayKetThuc" class="control-label"></label>
+                <input asp-for="NgayKetThuc" class="form-control" />
+                <span asp-validation-for="NgayKetThuc" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayVaoCongTy" class="control-label"></label>
+                <input asp-for="NgayVaoCongTy" class="form-control" />
+                <span asp-validation-for="NgayVaoCongTy" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayHetHd" class="control-label"></label>
+                <input asp-for="NgayHetHd" class="form-control" />
+                <span asp-validation-for="NgayHetHd" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="BiDanh" class="control-label"></label>
+                <input asp-for="BiDanh" class="form-control" />
+                <span asp-validation-for="BiDanh" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Tmp" class="control-label"></label>
+                <input asp-for="Tmp" class="form-control" />
+                <span asp-validation-for="Tmp" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="QuanLyGt" /> @Html.DisplayNameFor(model => model.QuanLyGt)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="DongPhuc" /> @Html.DisplayNameFor(model => model.DongPhuc)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayNhanDp" class="control-label"></label>
+                <input asp-for="NgayNhanDp" class="form-control" />
+                <span asp-validation-for="NgayNhanDp" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ThoiHanDp" class="control-label"></label>
+                <input asp-for="ThoiHanDp" class="form-control" />
+                <span asp-validation-for="ThoiHanDp" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayNghiViec" class="control-label"></label>
+                <input asp-for="NgayNghiViec" class="form-control" />
+                <span asp-validation-for="NgayNghiViec" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EditTf" class="control-label"></label>
+                <input asp-for="EditTf" class="form-control" />
+                <span asp-validation-for="EditTf" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NotKpis" class="control-label"></label>
+                <input asp-for="NotKpis" class="form-control" />
+                <span asp-validation-for="NotKpis" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayCapNhat" class="control-label"></label>
+                <input asp-for="NgayCapNhat" class="form-control" />
+                <span asp-validation-for="NgayCapNhat" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MaCc" class="control-label"></label>
+                <input asp-for="MaCc" class="form-control" />
+                <span asp-validation-for="MaCc" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MaPbDc" class="control-label"></label>
+                <input asp-for="MaPbDc" class="form-control" />
+                <span asp-validation-for="MaPbDc" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayDc" class="control-label"></label>
+                <input asp-for="NgayDc" class="form-control" />
+                <span asp-validation-for="NgayDc" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MaTinhLuong" class="control-label"></label>
+                <input asp-for="MaTinhLuong" class="form-control" />
+                <span asp-validation-for="MaTinhLuong" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AddBkr" class="control-label"></label>
+                <input asp-for="AddBkr" class="form-control" />
+                <span asp-validation-for="AddBkr" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StDuyetMaNv" class="control-label"></label>
+                <input asp-for="StDuyetMaNv" class="form-control" />
+                <span asp-validation-for="StDuyetMaNv" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StDuyetMaPb" class="control-label"></label>
+                <input asp-for="StDuyetMaPb" class="form-control" />
+                <span asp-validation-for="StDuyetMaPb" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StNhomMaNv" class="control-label"></label>
+                <input asp-for="StNhomMaNv" class="form-control" />
+                <span asp-validation-for="StNhomMaNv" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StNhomMaPb" class="control-label"></label>
+                <input asp-for="StNhomMaPb" class="form-control" />
+                <span asp-validation-for="StNhomMaPb" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MaBluong" class="control-label"></label>
+                <input asp-for="MaBluong" class="form-control" />
+                <span asp-validation-for="MaBluong" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TenUserSd" class="control-label"></label>
+                <input asp-for="TenUserSd" class="form-control" />
+                <span asp-validation-for="TenUserSd" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LockKpis" class="control-label"></label>
+                <input asp-for="LockKpis" class="form-control" />
+                <span asp-validation-for="LockKpis" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SoTt5phutNv" class="control-label"></label>
+                <input asp-for="SoTt5phutNv" class="form-control" />
+                <span asp-validation-for="SoTt5phutNv" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TapTinCv" class="control-label"></label>
+                <input asp-for="TapTinCv" class="form-control" />
+                <span asp-validation-for="TapTinCv" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DuyetHs" class="control-label"></label>
+                <input asp-for="DuyetHs" class="form-control" />
+                <span asp-validation-for="DuyetHs" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TrinhDo" class="control-label"></label>
+                <input asp-for="TrinhDo" class="form-control" />
+                <span asp-validation-for="TrinhDo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ChoOhienTai" class="control-label"></label>
+                <input asp-for="ChoOhienTai" class="form-control" />
+                <span asp-validation-for="ChoOhienTai" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayBoNhiem" class="control-label"></label>
+                <input asp-for="NgayBoNhiem" class="form-control" />
+                <span asp-validation-for="NgayBoNhiem" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UsrRole" class="control-label"></label>
+                <select asp-for="UsrRole" class="form-control" asp-items="ViewBag.UsrRole"></select>
+                <span asp-validation-for="UsrRole" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+ *@
+@model mng_equipment_xt_dtc.Models.Entities.NhanVien
+
+@{
+    ViewData["Title"] = "Chỉnh sửa nhân viên";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .card {
+            border: none;
+            border-radius: 0.35rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            background-color: #fff;
+            border-bottom: 1px solid #e3e6f0;
+            padding: 1rem 1.25rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .form-control {
+            border: 1px solid #e3e6f0;
+            border-radius: 0.35rem;
+            padding: 0.375rem 0.75rem;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .btn {
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.35rem;
+            font-size: 0.9rem;
+        }
+
+        .accordion-button {
+            font-weight: 600;
+            padding: 1rem 1.25rem;
+        }
+
+        .section-title {
+            border-bottom: 1px solid #e3e6f0;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #4e73df;
+        }
+
+        /* Responsive bằng JavaScript */
+        .form-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .mobile-column {
+            display: block;
+            width: 100%;
+        }
+
+        @* Trên màn hình lớn, hiển thị 2 cột *@
+        .desktop-two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @* Trên màn hình rất lớn, hiển thị 3 cột *@
+        .desktop-three-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Content -->
+    <div class="page-content">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">@ViewData["Title"]</h5>
+                <a asp-controller="Account" asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-1"></i> Quay lại danh sách
+                </a>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" id="employeeForm">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="MaNv" />
+
+                    <div class="accordion mb-4" id="formAccordion">
+                        <!-- Thông tin cơ bản -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingBasic">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBasic" aria-expanded="true" aria-controls="collapseBasic">
+                                    <i class="fas fa-user me-2"></i> Thông tin cơ bản
+                                </button>
+                            </h2>
+                            <div id="collapseBasic" class="accordion-collapse collapse show" aria-labelledby="headingBasic" data-bs-parent="#formAccordion">
+                                <div class="accordion-body">
+                                    <div id="basicInfoSection" class="form-section">
+                                        <div class="desktop-two-columns">
+                                            <div class="form-group">
+                                                <label asp-for="HoVaTen" class="form-label"></label>
+                                                <input asp-for="HoVaTen" class="form-control" />
+                                                <span asp-validation-for="HoVaTen" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="TenKhongDau" class="form-label"></label>
+                                                <input asp-for="TenKhongDau" class="form-control" />
+                                                <span asp-validation-for="TenKhongDau" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="MaPb" class="form-label"></label>
+                                                <select asp-for="MaPb" class="form-control" asp-items="ViewBag.MaPb"></select>
+                                                <span asp-validation-for="MaPb" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="MaChucVu" class="form-label"></label>
+                                                <input asp-for="MaChucVu" class="form-control" />
+                                                <span asp-validation-for="MaChucVu" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="ChucVu" class="form-label"></label>
+                                                <input asp-for="ChucVu" class="form-control" />
+                                                <span asp-validation-for="ChucVu" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="GioiTinh" class="form-label"></label>
+                                                <input asp-for="GioiTinh" class="form-control" />
+                                                <span asp-validation-for="GioiTinh" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="NgaySinh" class="form-label"></label>
+                                                <input asp-for="NgaySinh" class="form-control" type="date" />
+                                                <span asp-validation-for="NgaySinh" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="SoCmnd" class="form-label"></label>
+                                                <input asp-for="SoCmnd" class="form-control" />
+                                                <span asp-validation-for="SoCmnd" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Thông tin liên hệ -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingContact">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseContact" aria-expanded="false" aria-controls="collapseContact">
+                                    <i class="fas fa-address-book me-2"></i> Thông tin liên hệ
+                                </button>
+                            </h2>
+                            <div id="collapseContact" class="accordion-collapse collapse" aria-labelledby="headingContact" data-bs-parent="#formAccordion">
+                                <div class="accordion-body">
+                                    <div id="contactInfoSection" class="form-section">
+                                        <div class="desktop-two-columns">
+                                            <div class="form-group">
+                                                <label asp-for="DiaChi" class="form-label"></label>
+                                                <input asp-for="DiaChi" class="form-control" />
+                                                <span asp-validation-for="DiaChi" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="DienThoai" class="form-label"></label>
+                                                <input asp-for="DienThoai" class="form-control" />
+                                                <span asp-validation-for="DienThoai" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="Email" class="form-label"></label>
+                                                <input asp-for="Email" class="form-control" type="email" />
+                                                <span asp-validation-for="Email" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="BiDanh" class="form-label"></label>
+                                                <input asp-for="BiDanh" class="form-control" />
+                                                <span asp-validation-for="BiDanh" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Thông tin công việc -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingWork">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseWork" aria-expanded="false" aria-controls="collapseWork">
+                                    <i class="fas fa-briefcase me-2"></i> Thông tin công việc
+                                </button>
+                            </h2>
+                            <div id="collapseWork" class="accordion-collapse collapse" aria-labelledby="headingWork" data-bs-parent="#formAccordion">
+                                <div class="accordion-body">
+                                    <div id="workInfoSection" class="form-section">
+                                        <div class="desktop-two-columns">
+                                            <div class="form-group">
+                                                <label asp-for="NgayVaoCongTy" class="form-label"></label>
+                                                <input asp-for="NgayVaoCongTy" class="form-control" type="date" />
+                                                <span asp-validation-for="NgayVaoCongTy" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="NgayDauLamViec" class="form-label"></label>
+                                                <input asp-for="NgayDauLamViec" class="form-control" type="date" />
+                                                <span asp-validation-for="NgayDauLamViec" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="NgayHetHd" class="form-label"></label>
+                                                <input asp-for="NgayHetHd" class="form-control" type="date" />
+                                                <span asp-validation-for="NgayHetHd" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="NgayNghiViec" class="form-label"></label>
+                                                <input asp-for="NgayNghiViec" class="form-control" type="date" />
+                                                <span asp-validation-for="NgayNghiViec" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="HeSo" class="form-label"></label>
+                                                <input asp-for="HeSo" class="form-control" type="number" step="0.01" />
+                                                <span asp-validation-for="HeSo" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="Gio" class="form-label"></label>
+                                                <input asp-for="Gio" class="form-control" type="number" step="0.01" />
+                                                <span asp-validation-for="Gio" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="TrinhDo" class="form-label"></label>
+                                                <input asp-for="TrinhDo" class="form-control" />
+                                                <span asp-validation-for="TrinhDo" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="NgayBoNhiem" class="form-label"></label>
+                                                <input asp-for="NgayBoNhiem" class="form-control" type="date" />
+                                                <span asp-validation-for="NgayBoNhiem" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Các thông tin khác -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOther">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOther" aria-expanded="false" aria-controls="collapseOther">
+                                    <i class="fas fa-info-circle me-2"></i> Thông tin khác
+                                </button>
+                            </h2>
+                            <div id="collapseOther" class="accordion-collapse collapse" aria-labelledby="headingOther" data-bs-parent="#formAccordion">
+                                <div class="accordion-body">
+                                    <div id="otherInfoSection" class="form-section">
+                                        <div class="desktop-three-columns">
+                                            <div class="form-group form-check">
+                                                <label class="form-check-label">
+                                                    <input class="form-check-input" asp-for="Act" /> @Html.DisplayNameFor(model => model.Act)
+                                                </label>
+                                            </div>
+                                            <div class="form-group form-check">
+                                                <label class="form-check-label">
+                                                    <input class="form-check-input" asp-for="QuanLyGt" /> @Html.DisplayNameFor(model => model.QuanLyGt)
+                                                </label>
+                                            </div>
+                                            <div class="form-group form-check">
+                                                <label class="form-check-label">
+                                                    <input class="form-check-input" asp-for="DongPhuc" /> @Html.DisplayNameFor(model => model.DongPhuc)
+                                                </label>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="TonDau" class="form-label"></label>
+                                                <input asp-for="TonDau" class="form-control" />
+                                                <span asp-validation-for="TonDau" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="QuanHe" class="form-label"></label>
+                                                <input asp-for="QuanHe" class="form-control" />
+                                                <span asp-validation-for="QuanHe" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="GhiChu" class="form-label"></label>
+                                                <input asp-for="GhiChu" class="form-control" />
+                                                <span asp-validation-for="GhiChu" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="UsrRole" class="form-label"></label>
+                                                <select asp-for="UsrRole" class="form-control" asp-items="ViewBag.UsrRole"></select>
+                                                <span asp-validation-for="UsrRole" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1"></i> Lưu thay đổi
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-times me-1"></i> Hủy bỏ
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hàm xử lý responsive layout
+        function handleResponsiveLayout() {
+            const width = window.innerWidth;
+
+            // Xử lý cho section thông tin cơ bản
+            const basicInfoSection = document.getElementById('basicInfoSection');
+
+            // Xử lý cho section thông tin liên hệ
+            const contactInfoSection = document.getElementById('contactInfoSection');
+
+            // Xử lý cho section thông tin công việc
+            const workInfoSection = document.getElementById('workInfoSection');
+
+            // Xử lý cho section thông tin khác
+            const otherInfoSection = document.getElementById('otherInfoSection');
+
+            if (width >= 1200) {
+                // Màn hình lớn - 3 cột cho thông tin khác
+                if (otherInfoSection) {
+                    otherInfoSection.querySelector('.desktop-three-columns').style.display = 'grid';
+                    otherInfoSection.querySelector('.desktop-two-columns').style.display = 'none';
+                }
+            }
+            else if (width >= 768) {
+                // Tablet - 2 cột cho tất cả
+                if (otherInfoSection) {
+                    otherInfoSection.querySelector('.desktop-three-columns').style.display = 'none';
+                    otherInfoSection.querySelector('.desktop-two-columns').style.display = 'grid';
+                }
+            }
+            else {
+                // Mobile - 1 cột cho tất cả
+                if (basicInfoSection) {
+                    basicInfoSection.querySelector('.desktop-two-columns').style.display = 'block';
+                    basicInfoSection.querySelector('.desktop-two-columns').classList.add('mobile-column');
+                }
+                if (contactInfoSection) {
+                    contactInfoSection.querySelector('.desktop-two-columns').style.display = 'block';
+                    contactInfoSection.querySelector('.desktop-two-columns').classList.add('mobile-column');
+                }
+                if (workInfoSection) {
+                    workInfoSection.querySelector('.desktop-two-columns').style.display = 'block';
+                    workInfoSection.querySelector('.desktop-two-columns').classList.add('mobile-column');
+                }
+                if (otherInfoSection) {
+                    otherInfoSection.querySelector('.desktop-three-columns').style.display = 'block';
+                    otherInfoSection.querySelector('.desktop-three-columns').classList.add('mobile-column');
+                    otherInfoSection.querySelector('.desktop-two-columns').style.display = 'block';
+                    otherInfoSection.querySelector('.desktop-two-columns').classList.add('mobile-column');
+                }
+            }
+        }
+
+        window.addEventListener('load', handleResponsiveLayout);
+        window.addEventListener('resize', handleResponsiveLayout);
+    </script>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+</body>
+</html>

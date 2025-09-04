@@ -1,0 +1,287 @@
+﻿@model mng_equipment_xt_dtc.Models.Entities.NhanVien
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1>Create</h1>
+
+<h4>NhanVien</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="MaNv" class="control-label"></label>
+                <input asp-for="MaNv" class="form-control" />
+                <span asp-validation-for="MaNv" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MaPb" class="control-label"></label>
+                <select asp-for="MaPb" class ="form-control" asp-items="ViewBag.MaPb"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="HoVaTen" class="control-label"></label>
+                <input asp-for="HoVaTen" class="form-control" />
+                <span asp-validation-for="HoVaTen" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TenKhongDau" class="control-label"></label>
+                <input asp-for="TenKhongDau" class="form-control" />
+                <span asp-validation-for="TenKhongDau" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SoCmnd" class="control-label"></label>
+                <input asp-for="SoCmnd" class="form-control" />
+                <span asp-validation-for="SoCmnd" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgaySinh" class="control-label"></label>
+                <input asp-for="NgaySinh" class="form-control" />
+                <span asp-validation-for="NgaySinh" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DienThoai" class="control-label"></label>
+                <input asp-for="DienThoai" class="form-control" />
+                <span asp-validation-for="DienThoai" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DiaChi" class="control-label"></label>
+                <input asp-for="DiaChi" class="form-control" />
+                <span asp-validation-for="DiaChi" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MaChucVu" class="control-label"></label>
+                <input asp-for="MaChucVu" class="form-control" />
+                <span asp-validation-for="MaChucVu" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ChucVu" class="control-label"></label>
+                <input asp-for="ChucVu" class="form-control" />
+                <span asp-validation-for="ChucVu" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TonDau" class="control-label"></label>
+                <input asp-for="TonDau" class="form-control" />
+                <span asp-validation-for="TonDau" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayNghiCb" class="control-label"></label>
+                <input asp-for="NgayNghiCb" class="form-control" />
+                <span asp-validation-for="NgayNghiCb" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayDauLamViec" class="control-label"></label>
+                <input asp-for="NgayDauLamViec" class="form-control" />
+                <span asp-validation-for="NgayDauLamViec" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Gio" class="control-label"></label>
+                <input asp-for="Gio" class="form-control" />
+                <span asp-validation-for="Gio" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="GhiChu" class="control-label"></label>
+                <input asp-for="GhiChu" class="form-control" />
+                <span asp-validation-for="GhiChu" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="Act" /> @Html.DisplayNameFor(model => model.Act)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="QuanHe" class="control-label"></label>
+                <input asp-for="QuanHe" class="form-control" />
+                <span asp-validation-for="QuanHe" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HeSo" class="control-label"></label>
+                <input asp-for="HeSo" class="form-control" />
+                <span asp-validation-for="HeSo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="GioiTinh" class="control-label"></label>
+                <input asp-for="GioiTinh" class="form-control" />
+                <span asp-validation-for="GioiTinh" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayKetThuc" class="control-label"></label>
+                <input asp-for="NgayKetThuc" class="form-control" />
+                <span asp-validation-for="NgayKetThuc" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayVaoCongTy" class="control-label"></label>
+                <input asp-for="NgayVaoCongTy" class="form-control" />
+                <span asp-validation-for="NgayVaoCongTy" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayHetHd" class="control-label"></label>
+                <input asp-for="NgayHetHd" class="form-control" />
+                <span asp-validation-for="NgayHetHd" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="BiDanh" class="control-label"></label>
+                <input asp-for="BiDanh" class="form-control" />
+                <span asp-validation-for="BiDanh" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Tmp" class="control-label"></label>
+                <input asp-for="Tmp" class="form-control" />
+                <span asp-validation-for="Tmp" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="QuanLyGt" /> @Html.DisplayNameFor(model => model.QuanLyGt)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="DongPhuc" /> @Html.DisplayNameFor(model => model.DongPhuc)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayNhanDp" class="control-label"></label>
+                <input asp-for="NgayNhanDp" class="form-control" />
+                <span asp-validation-for="NgayNhanDp" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ThoiHanDp" class="control-label"></label>
+                <input asp-for="ThoiHanDp" class="form-control" />
+                <span asp-validation-for="ThoiHanDp" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayNghiViec" class="control-label"></label>
+                <input asp-for="NgayNghiViec" class="form-control" />
+                <span asp-validation-for="NgayNghiViec" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EditTf" class="control-label"></label>
+                <input asp-for="EditTf" class="form-control" />
+                <span asp-validation-for="EditTf" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NotKpis" class="control-label"></label>
+                <input asp-for="NotKpis" class="form-control" />
+                <span asp-validation-for="NotKpis" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayCapNhat" class="control-label"></label>
+                <input asp-for="NgayCapNhat" class="form-control" />
+                <span asp-validation-for="NgayCapNhat" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MaCc" class="control-label"></label>
+                <input asp-for="MaCc" class="form-control" />
+                <span asp-validation-for="MaCc" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MaPbDc" class="control-label"></label>
+                <input asp-for="MaPbDc" class="form-control" />
+                <span asp-validation-for="MaPbDc" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayDc" class="control-label"></label>
+                <input asp-for="NgayDc" class="form-control" />
+                <span asp-validation-for="NgayDc" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MaTinhLuong" class="control-label"></label>
+                <input asp-for="MaTinhLuong" class="form-control" />
+                <span asp-validation-for="MaTinhLuong" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AddBkr" class="control-label"></label>
+                <input asp-for="AddBkr" class="form-control" />
+                <span asp-validation-for="AddBkr" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StDuyetMaNv" class="control-label"></label>
+                <input asp-for="StDuyetMaNv" class="form-control" />
+                <span asp-validation-for="StDuyetMaNv" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StDuyetMaPb" class="control-label"></label>
+                <input asp-for="StDuyetMaPb" class="form-control" />
+                <span asp-validation-for="StDuyetMaPb" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StNhomMaNv" class="control-label"></label>
+                <input asp-for="StNhomMaNv" class="form-control" />
+                <span asp-validation-for="StNhomMaNv" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StNhomMaPb" class="control-label"></label>
+                <input asp-for="StNhomMaPb" class="form-control" />
+                <span asp-validation-for="StNhomMaPb" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MaBluong" class="control-label"></label>
+                <input asp-for="MaBluong" class="form-control" />
+                <span asp-validation-for="MaBluong" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TenUserSd" class="control-label"></label>
+                <input asp-for="TenUserSd" class="form-control" />
+                <span asp-validation-for="TenUserSd" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LockKpis" class="control-label"></label>
+                <input asp-for="LockKpis" class="form-control" />
+                <span asp-validation-for="LockKpis" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SoTt5phutNv" class="control-label"></label>
+                <input asp-for="SoTt5phutNv" class="form-control" />
+                <span asp-validation-for="SoTt5phutNv" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TapTinCv" class="control-label"></label>
+                <input asp-for="TapTinCv" class="form-control" />
+                <span asp-validation-for="TapTinCv" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DuyetHs" class="control-label"></label>
+                <input asp-for="DuyetHs" class="form-control" />
+                <span asp-validation-for="DuyetHs" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TrinhDo" class="control-label"></label>
+                <input asp-for="TrinhDo" class="form-control" />
+                <span asp-validation-for="TrinhDo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ChoOhienTai" class="control-label"></label>
+                <input asp-for="ChoOhienTai" class="form-control" />
+                <span asp-validation-for="ChoOhienTai" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NgayBoNhiem" class="control-label"></label>
+                <input asp-for="NgayBoNhiem" class="form-control" />
+                <span asp-validation-for="NgayBoNhiem" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UsrRole" class="control-label"></label>
+                <select asp-for="UsrRole" class ="form-control" asp-items="ViewBag.UsrRole"></select>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
